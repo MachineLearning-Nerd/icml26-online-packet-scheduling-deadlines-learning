@@ -1,47 +1,46 @@
 # Status — Online Packet Scheduling with Deadlines and Learning
 
-## State
+**Audit date:** 2026-08-14
 
-`awaiting_judge` — the claim campaign is complete, the approved additive
-Hugging Face revision is published, and the presentation artifacts are mirrored
-to the default branch. No score increase is claimed before the live judge runs.
+**Owner and attribution:** MachineLearning-Nerd
 
-## Source and compute
+**Paper:** *Online Packet Scheduling with Deadlines and Learning*, arXiv 2606.00835v1, OpenReview rZTiFcDihH
 
-- Paper: arXiv `2606.00835v1`
-- Source SHA-256:
-  `cfecbd50bdaa81a774e044f8ce568ddd25880f39debeb3d81d796f7d05f5534f`
-- Validated baseline: `208fb9372e541152a1062f292163a2c017eaebd4`
-- Fixed command: `uv run --frozen python -m repro.run_all`
-- Environment: Python 3.12.11, `uv`, one repository `.venv`, committed lock
-- Compute: local Apple arm64 CPU only; no HF cpu-upgrade and no GPU
-- Protected Space revision:
-  `DineshAI/rZTiFcDihH@8f84eab5754de43ee08dfc1bb9a792cde93cc6ab`
-- Published candidate revision:
-  `DineshAI/rZTiFcDihH@3591f28e98d375687f4ac00fb48686edd1ef714f`
+## Current state
 
-## Claim status
-
-| Claim | Verdict | Confidence | Basis |
-| --- | --- | --- | --- |
-| 1 | BLOCKED | LOW | three aligned verification routes and no counterexample; universal charging proof incomplete |
-| 2 | FALSIFIED | HIGH | OPT/ALG=1.6 > theta_3=1.5 |
-| 3 | FALSIFIED | HIGH | bounded-reward family has linear theta-regret |
-| 4 | BLOCKED | LOW | exact 1.25-tight core; full learning coupling incomplete |
-| 5 | BLOCKED | LOW | accounting repaired; literal zero-LCB initialization undefined |
-| 6 | VERIFIED | HIGH | parameterized bijection and reward coupling |
-
-Every LOW-confidence claim completed analytical, long-horizon, exact-model,
-and dedicated falsification routes. A missing counterexample was not converted
+The campaign is complete and the approved additive Hugging Face candidate is
+published. The repository status is MIXED_RESULTS: Claims 2 and 3 have
+assumption-valid scoped counterexamples, Claim 6 has a parameterized scoped
+verification, and Claims 1, 4, and 5 remain blocked rather than being promoted
 to verification.
 
-## Publication verification
+The evidence-release gate is PASSED. The strict paper-level gate is NOT_READY.
 
-The published update is text-only and additive. The judged 26-file set is a
-subset of the 42-file published revision; unchanged old hashes match, the old
-index is a prefix of the new index, and all old navigation nodes are preserved.
-All 18 uploaded files independently match the approved SHA-256 manifest under
-`release/`.
+| Claim | Status | Confidence | Recorded basis |
+| --- | --- | --- | --- |
+| C1 | BLOCKED_UNIVERSAL_PROOF | LOW | 6,817 exact states, T=65,536 stress, 20,000-instance search, no valid counterexample; universal charging proof incomplete |
+| C2 | FALSIFIED_SCOPED_COUNTEREXAMPLE | HIGH | valid K=3 six-packet cell has OPT/ALG = 8/5 = 1.6 > theta_3 = 1.5 |
+| C3 | FALSIFIED_SCOPED_COUNTEREXAMPLE | HIGH | bounded rewards in [0,1] produce theta_3-regret 2,163.3 at T=65,536 and positive linear tail rate |
+| C4 | BLOCKED_UNIVERSAL_PROOF | LOW | exact 1.25-tight core, 16 SMT obligations, stress and 10,000-instance search; full coupling incomplete |
+| C5 | BLOCKED_SPECIFICATION_GAP | LOW | accounting route finds a proof-step gap and the literal zero-LCB initialization is undefined |
+| C6 | VERIFIED_SCOPED_PARAMETERIZED_REDUCTION | HIGH | quantified bijection, large round trip, coupled gain, and independent checker pass |
 
-Current live judged score: **6/12**. No score increase is claimed before a new
-live judge verdict.
+## Publication record
+
+- Previous live judged score: 6/12.
+- Published candidate: DineshAI/rZTiFcDihH at revision
+  3591f28e98d375687f4ac00fb48686edd1ef714f.
+- The candidate is awaiting judge reevaluation.
+- No score increase is claimed.
+- No GPU or paid Hugging Face compute was used.
+
+## Reproduce
+
+~~~bash
+uv sync --frozen
+uv run --frozen python -m repro.run_all
+~~~
+
+This is a full campaign command and can take approximately 30 minutes on the
+recorded local CPU environment. The committed evidence and approved release
+payload can be inspected without rerunning it.
